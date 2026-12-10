@@ -1,0 +1,28 @@
+name: Extract site zip
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip flat
+        run: |
+          ls -la
+          unzip -o bilal-shalima-invitation-fatima.zip
+          rm bilal-shalima-invitation-fatima.zip
+          rm -rf .github
+          ls -R
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Shalima invitation site files" || echo "Nothing to commit"
+          git push
